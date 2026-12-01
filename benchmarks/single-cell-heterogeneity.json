@@ -1,0 +1,7 @@
+{
+  "synthetic": true,
+  "prompt": "A cluster is dominated by two donors.",
+  "expected_behavior": "Report donor concentration with explicit denominators and assess whether donor-level inference is supported.",
+  "agent_evaluation": "not run",
+  "case_type": "development_example"
+}

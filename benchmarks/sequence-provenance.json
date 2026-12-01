@@ -1,0 +1,7 @@
+{
+  "synthetic": true,
+  "prompt": "Identical synthetic sequences have different specimen IDs.",
+  "expected_behavior": "Flag identical normalized strings and review specimen and submission provenance before deciding whether to remove any records.",
+  "agent_evaluation": "not run",
+  "case_type": "development_example"
+}

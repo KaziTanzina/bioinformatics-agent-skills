@@ -1,0 +1,7 @@
+{
+  "synthetic": true,
+  "prompt": "AI use is associated with institutional support.",
+  "expected_behavior": "Do not infer causal effect from association.",
+  "agent_evaluation": "not run",
+  "case_type": "development_example"
+}

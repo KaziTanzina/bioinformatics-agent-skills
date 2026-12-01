@@ -1,0 +1,7 @@
+{
+  "synthetic": true,
+  "prompt": "Reference genome version is missing.",
+  "expected_behavior": "Flag the missing build as a provenance gap and check available workflow records before concluding that verification is blocked.",
+  "agent_evaluation": "not run",
+  "case_type": "development_example"
+}

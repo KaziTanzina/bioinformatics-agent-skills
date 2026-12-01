@@ -1,0 +1,7 @@
+{
+  "synthetic": true,
+  "prompt": "Feature selection used all patients before cross-validation.",
+  "expected_behavior": "Flag leakage; nest selection within training folds.",
+  "agent_evaluation": "not run",
+  "case_type": "development_example"
+}

@@ -1,0 +1,7 @@
+{
+  "synthetic": true,
+  "prompt": "Two parameter sets fit synthetic trajectories equally well.",
+  "expected_behavior": "Flag possible practical identifiability or optimization issues. Establish structural nonidentifiability separately and avoid clinical performance claims.",
+  "agent_evaluation": "not run",
+  "case_type": "development_example"
+}

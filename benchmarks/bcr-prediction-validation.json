@@ -1,0 +1,7 @@
+{
+  "synthetic": true,
+  "prompt": "A participant occurs in both training and test sets.",
+  "expected_behavior": "If the target is prediction for unseen participants, flag overlap as leakage and require a participant-disjoint evaluation.",
+  "agent_evaluation": "not run",
+  "case_type": "development_example"
+}

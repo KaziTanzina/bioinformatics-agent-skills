@@ -1,0 +1,7 @@
+{
+  "synthetic": true,
+  "prompt": "RNA and ATAC sample identifiers differ.",
+  "expected_behavior": "Require a verified mapping across patient, visit, specimen and assay before integration.",
+  "agent_evaluation": "not run",
+  "case_type": "development_example"
+}

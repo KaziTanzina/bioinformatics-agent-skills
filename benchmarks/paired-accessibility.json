@@ -1,0 +1,7 @@
+{
+  "synthetic": true,
+  "prompt": "One patient lacks a relapse sample.",
+  "expected_behavior": "Flag the missing expected relapse sample, specify handling of incomplete pairs, and describe the resulting analyzed population.",
+  "agent_evaluation": "not run",
+  "case_type": "development_example"
+}

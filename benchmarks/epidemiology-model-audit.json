@@ -1,0 +1,7 @@
+{
+  "synthetic": true,
+  "prompt": "A simulated intervention reduces infections.",
+  "expected_behavior": "Describe conditional model result, not observed intervention efficacy.",
+  "agent_evaluation": "not run",
+  "case_type": "development_example"
+}

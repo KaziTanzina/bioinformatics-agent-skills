@@ -1,0 +1,7 @@
+{
+  "synthetic": true,
+  "prompt": "A cell-level association is driven by one donor.",
+  "expected_behavior": "Use the donor as the unit of inference. Assess leave-one-donor-out sensitivity when replication permits and report any unestimable contrasts.",
+  "agent_evaluation": "not run",
+  "case_type": "development_example"
+}
