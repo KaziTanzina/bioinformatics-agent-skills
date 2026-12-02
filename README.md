@@ -1,8 +1,28 @@
-# Scientific reliability in computational biology
+# Agentic AI for Scientific Reliability in Computational Biology
 
-**Kazi Tanzina Begum · Version 0.4.0**
+Kazi Tanzina Begum | Independent Research | Version 0.4.0
 
-What can the available evidence actually support? This research prototype pairs twelve written scientific skills with seven implemented, deterministic workflows for evaluating structured data and claims.
+During my research in computational biology, I often found that obtaining a result was easier than determining what that result actually meant. In some projects, changing the statistical design substantially changed the findings. In others, more complex machine learning models did not perform better than simpler biological models. These experiences made me interested in how AI could help researchers evaluate their results more carefully.
+
+I started this project to explore how AI agents can be used in bioinformatics, not only to perform analyses but also to examine whether the available evidence supports a biological conclusion.
+
+The project draws on my previous research in cancer genomics, antibody repertoire analysis, epigenomics, multi-omics integration and biological sequence analysis.
+
+## What I am building
+
+I am developing a collection of reusable scientific skills and computational tools that can work alongside existing AI models. These skills guide the analysis, while the computational tools perform checks that can be independently reproduced.
+
+The current prototype includes twelve scientific skills, seven computational workflows and a browser-based research assistant. Researchers can supply data and a scientific claim, examine the calculated results and identify limitations in the available evidence.
+
+## What I want to investigate
+
+My main research question is whether providing AI agents with biological context, statistical guidance and verified computational evidence can improve their interpretation of scientific results.
+
+I am particularly interested in situations where the same numerical result can lead to different scientific conclusions depending on how the experiment was designed.
+
+This is an ongoing independent research project. The computational workflows are implemented, while comparative AI experiments and independent scientific evaluation are still in preparation.
+
+[![Software tests](https://github.com/KaziTanzina/bioinformatics-agent-skills/actions/workflows/software-tests.yml/badge.svg?branch=main)](https://github.com/KaziTanzina/bioinformatics-agent-skills/actions/workflows/software-tests.yml)
 
 ## Start locally
 
@@ -41,7 +61,7 @@ The [synthetic demonstrations](DEMONSTRATIONS.md) and [tool reference](RELIABILI
 
 The [public GEO metadata audits](PUBLIC-DATASET-PLAN.md) document a sample catalogue and linkage checks. They do not establish biological effects, annotation correctness or clinical performance. A separate [historical agent demonstration](results/research-reliability-demo-01.md) records a manually instructed synthetic run.
 
-The current research question is whether an evaluator interprets identical numerical results differently when experimental design evidence supports a contrast, shows that it is confounded, or leaves it unresolved. The planned study is a biological domain replication and extension, motivated by paired cancer genomics and participant-aware prediction. Independent review and model evaluation remain pending. Methodological novelty, improved LLM performance and automatic skill discovery have not been established. [Research portfolio](RESEARCH.md) · [Evaluation scope](EVALUATION.md) · [Test record](TEST-RESULTS.md)
+The planned study is a biological domain replication and extension. Methodological novelty, improved LLM performance and automatic skill discovery have not been established. [Research portfolio](RESEARCH.md) · [Evaluation scope](EVALUATION.md) · [Test record](TEST-RESULTS.md)
 
 **AI assistance.** AI assisted with drafting and revising skills, software, documentation and evaluation materials under the author's direction. Draft cases require independent scientific review.
 
