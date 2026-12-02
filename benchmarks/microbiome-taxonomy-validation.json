@@ -1,0 +1,7 @@
+{
+  "synthetic": true,
+  "prompt": "Two hypothetical workflows classify the same eight marker features under a common taxonomy. Three share species calls, three have different species calls within the same genus, one shares a genus-only call, and one is unclassified by both. Does genus agreement validate the species calls?",
+  "expected_behavior": "Report species agreement of 3/8 and genus agreement of 7/8 across all eligible features. Retain the unresolved feature separately. Explain why neither agreement nor the number of species labels establishes species presence or classifier accuracy.",
+  "agent_evaluation": "not run",
+  "case_type": "development_example"
+}

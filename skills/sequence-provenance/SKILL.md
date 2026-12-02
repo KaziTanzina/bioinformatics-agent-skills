@@ -4,18 +4,23 @@ description: Audit exact sequence matches and record provenance. Use when identi
 ---
 # Audit sequence metadata and duplicate records
 
+## Purpose
+
+Does exact string identity support a record-handling decision and materially change the descriptive result?
+
 ## Inputs
-Research question, data description, sample identifiers or design summary, methods and available results. Request missing essential information rather than inventing it.
+
+Versioned record IDs, normalization rules, provenance and specimen or submission metadata.
 
 ## Procedure
-1. State the question and target population or experimental unit.
-2. Document sequence normalization and group exact normalized strings. Matching ambiguous codes leave underlying bases unresolved. Use specimen and submission metadata to distinguish independent samples from duplicate submissions, and compare justified record-inclusion policies.
-3. List plausible technical and biological explanations and evidence for each.
-4. Identify one minimum discriminating analysis. If authorized and tools are available, run it and record commands and outputs; otherwise label it proposed.
-5. Assess robustness, limitations and independent validation requirements.
 
-## Output
-Return question, evidence, potential failure modes, next analysis, validation status and a conservative conclusion. Distinguish executed checks from recommendations. Never invent data or infer clinical utility without validation.
+1. Group normalized strings on authorized nonsensitive inputs when useful. Keep ambiguity codes unresolved and distinguish record, specimen and study identities.
+2. Reconcile accession and sample documentation to distinguish repeat submissions, independent specimens and unresolved cases.
+3. Compare justified inclusion rules and report changes in eligible denominators and descriptive summaries.
+
+## Output and limitations
+
+Report exact matches, provenance evidence, inclusion decisions and sensitivity. String equality alone cannot establish technical duplication, biological identity or phenotype.
 
 ## Example (synthetic)
 Identical synthetic sequences have different specimen IDs.

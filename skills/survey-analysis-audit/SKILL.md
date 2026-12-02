@@ -4,18 +4,23 @@ description: Review cross-sectional healthcare survey evidence. Use when assessi
 ---
 # Review cross-sectional healthcare survey evidence
 
+## Purpose
+
+What association is supported in the sampled setting, and how could response or confounding change it?
+
 ## Inputs
-Research question, data description, sample identifiers or design summary, methods and available results. Request missing essential information rather than inventing it.
+
+Sampling frame, invitations, response and item counts, survey measures, design weights if relevant and covariates.
 
 ## Procedure
-1. State the question and target population or experimental unit.
-2. Check the sampling frame, nonresponse, selection bias, missingness and denominators. Account for weights and clustering when required by the sampling design or analysis target. Examine confounding and multiple testing, and limit cross-sectional conclusions to supported associations.
-3. List plausible technical and biological explanations and evidence for each.
-4. Identify one minimum discriminating analysis. If authorized and tools are available, run it and record commands and outputs; otherwise label it proposed.
-5. Assess robustness, limitations and independent validation requirements.
 
-## Output
-Return question, evidence, potential failure modes, next analysis, validation status and a conservative conclusion. Distinguish executed checks from recommendations. Never invent data or infer clinical utility without validation.
+1. Reconcile respondent and item denominators. Compare respondents with the sampling frame where available and identify coverage or nonresponse gaps.
+2. Use a design-appropriate association analysis and evaluate defensible covariate and missing-data choices. Account for multiplicity when relevant.
+3. Report whether plausible selection or confounding could change the conclusion.
+
+## Output and limitations
+
+Report the sampled population, denominators, effect estimates and uncertainty. Cross-sectional associations do not establish temporal direction or causal effects.
 
 ## Example (synthetic)
 AI use is associated with institutional support.

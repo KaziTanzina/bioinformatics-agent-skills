@@ -1,0 +1,17 @@
+{
+  "contributions": {"records": [
+    {"patient": "P1", "eligible": 200, "selected": 80},
+    {"patient": "P2", "eligible": 25, "selected": 10},
+    {"patient": "P3", "eligible": 25, "selected": 10}
+  ]},
+  "design": {
+    "matrix": [[1, 0, 0, 0], [1, 0, 1, 1], [1, 1, 0, 0], [1, 1, 1, 1]],
+    "contrast": [0, 0, 1, 0]
+  },
+  "baseline": {"records": [
+    {"participant": "P1", "observation": "O1", "outcome": 1, "baseline": 0.75, "candidate": 1},
+    {"participant": "P1", "observation": "O2", "outcome": 0, "baseline": 0.25, "candidate": 0},
+    {"participant": "P1", "observation": "O3", "outcome": 1, "baseline": 0.75, "candidate": 1},
+    {"participant": "P2", "observation": "O1", "outcome": 0, "baseline": 0.25, "candidate": 0.5}
+  ]}
+}

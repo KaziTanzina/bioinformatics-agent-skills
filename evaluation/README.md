@@ -15,7 +15,9 @@ Keep reviewer keys, private files, other arm inputs, and scores out of the model
 
 ## Public examples and software
 
-This release contains eleven [synthetic walkthroughs](development/demonstrations.json) and the unrun development prompts in the repository-root `benchmarks/` directory. The separate 110-case draft pool and six pilot drafts require independent scientific review. Their companion answers and task bundles are outside this package. Replace exposed drafts with independently authored held-out cases before formal evaluation.
+This release contains twelve [synthetic walkthroughs](development/demonstrations.json) and the unrun development prompts in the repository-root `benchmarks/` directory. The separate 110-case draft pool and six pilot drafts require independent scientific review. Their companion answers and task bundles are outside this package. Replace exposed drafts with independently authored held-out cases before formal evaluation.
+
+The microbiome walkthrough checks species- and genus-level agreement counts from synthetic classifier outputs. The original 110-case pool covers eleven domains. The microbiome prototype has no draft case pairs or pilot task in those pools.
 
 Run from the package root with Python 3.9 or later. No third-party Python modules or API credentials are required.
 
@@ -38,7 +40,7 @@ python3 -B -m scripts.pilot --cases your-pilot-inputs.json prepare pilot-plan --
 python3 -B -m scripts.pilot --cases your-pilot-inputs.json summarize CASE_ID
 ```
 
-The skill stager can copy all eleven definitions to a fresh project under `.agents/skills/`. Catalog discovery and invocation remain unverified on the tested runtime. The local catalog checker verifies the repository's minimal metadata convention.
+The skill stager can copy all twelve definitions to a fresh project under `.agents/skills/`. Catalog discovery and invocation remain unverified on the tested runtime. The local catalog checker verifies the repository's minimal metadata convention.
 
 ```sh
 python3 -B -m scripts.evaluate stage-codex local-project
@@ -52,4 +54,4 @@ Use the task JSON, metadata JSON, final response text, and a JSON Lines executio
 python3 -B -m scripts.evaluate record run-001 task.json metadata.json response.txt execution.jsonl
 ```
 
-The recorder copies supplied artifacts and writes hashes. It does not execute a model, enforce tool policy, redact secrets, or score responses. The pilot is proposed and has yielded no comparative evidence. [Skill review](SKILL-REVIEW.md) · [Test record](../TEST-RESULTS.md)
+The recorder copies supplied artifacts and writes hashes. It does not execute a model, enforce tool policy, redact secrets, or score responses. The pilot is proposed and has yielded no comparative evidence. [Test record](../TEST-RESULTS.md)

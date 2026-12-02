@@ -1,0 +1,24 @@
+{
+  "design": {"matrix": [[1, 0, 0], [1, 0, 0], [1, 1, 1], [1, 1, 1]], "contrast": [0, 1, 0]},
+  "alignment": {
+    "expected": [
+      {"patient": "P1", "visit": "baseline", "specimen": "S1", "assay": "RNA"},
+      {"patient": "P1", "visit": "baseline", "specimen": "S1", "assay": "ATAC"}
+    ],
+    "observed": [
+      {"patient": "P1", "visit": "baseline", "specimen": "S1", "assay": "RNA", "library": "L1"},
+      {"patient": "P1", "visit": "baseline", "specimen": "S1", "assay": "RNA", "library": "L2"},
+      {"patient": "P1", "visit": "baseline", "specimen": "S2", "assay": "ATAC", "library": "L3"}
+    ]
+  },
+  "contributions": {"records": [{"patient": "P1", "eligible": 40, "selected": 9}, {"patient": "P2", "eligible": 5, "selected": 1}]},
+  "taxonomy": {
+    "queries": ["Q1", "Q2", "Q3", "Q4", "Q5"],
+    "left": {"Q1": "Toy-A", "Q2": "Toy-A", "Q3": null, "Q4": null, "Q5": "Toy-B"},
+    "right": {"Q1": "Toy-A", "Q2": "Toy-B", "Q3": null, "Q4": "Toy-A"}
+  },
+  "reference": {
+    "expected": {"assembly": "ToyBuild-1", "contig_digest": "toy-digest-a"},
+    "artifacts": {"features": {"assembly": "ToyBuild-1"}, "variants": {"assembly": "ToyBuild-2", "contig_digest": "toy-digest-b"}}
+  }
+}

@@ -4,18 +4,23 @@ description: Audit time-to-event prediction and its evaluation. Use when reviewi
 ---
 # Audit survival prediction
 
+## Purpose
+
+Does an expression or proliferation score add predictive value beyond clinical covariates?
+
 ## Inputs
-Research question, data description, sample identifiers or design summary, methods and available results. Request missing essential information rather than inventing it.
+
+Patient IDs, prediction time, endpoint and censoring, predictors and their availability, fold assignments and held-out predictions.
 
 ## Procedure
-1. State the question and target population or experimental unit.
-2. Specify time origin, event coding, censoring, and prediction horizons. Use patient-level splits and perform feature selection and tuning within training data. Evaluate calibration and discrimination with censoring-aware measures and report assumptions and uncertainty. Check proportional hazards for models that assume it.
-3. List plausible technical and biological explanations and evidence for each.
-4. Identify one minimum discriminating analysis. If authorized and tools are available, run it and record commands and outputs; otherwise label it proposed.
-5. Assess robustness, limitations and independent validation requirements.
 
-## Output
-Return question, evidence, potential failure modes, next analysis, validation status and a conservative conclusion. Distinguish executed checks from recommendations. Never invent data or infer clinical utility without validation.
+1. Check overlap by patient and verify that feature selection, preprocessing and tuning used training folds only. Define competing events and horizons with follow-up support.
+2. Compare clinical-only and clinical-plus-expression predictions on identical held-out cases. Use endpoint- and censoring-appropriate discrimination, calibration and prediction error with paired uncertainty.
+3. Check proportional hazards when assumed and assess how censoring and influential patients affect the comparison.
+
+## Output and limitations
+
+Report added value by horizon, assumptions and unsupported horizons. Internal cross-validation cannot establish transportability or clinical utility.
 
 ## Example (synthetic)
 Feature selection used all patients before cross-validation.

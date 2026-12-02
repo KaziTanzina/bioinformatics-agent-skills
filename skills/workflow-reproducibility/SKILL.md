@@ -4,18 +4,23 @@ description: Review computational workflow provenance. Use when rerunning an ana
 ---
 # Review computational workflow provenance
 
+## Purpose
+
+Can a computational result be traced to comparable inputs and verified controls?
+
 ## Inputs
-Research question, data description, sample identifiers or design summary, methods and available results. Request missing essential information rather than inventing it.
+
+Commands or workflow logs, artifacts, build and coordinate declarations, checksums, software versions, normalization provenance and control evidence.
 
 ## Procedure
-1. State the question and target population or experimental unit.
-2. Record input checksums, reference versions, parameters, software environments, commands and outputs. Look for missing provenance in authorized workflow records and explain which conclusions remain unverifiable if recovery fails. Keep credentials and restricted data out of reports.
-3. List plausible technical and biological explanations and evidence for each.
-4. Identify one minimum discriminating analysis. If authorized and tools are available, run it and record commands and outputs; otherwise label it proposed.
-5. Assess robustness, limitations and independent validation requirements.
 
-## Output
-Return question, evidence, potential failure modes, next analysis, validation status and a conservative conclusion. Distinguish executed checks from recommendations. Never invent data or infer clinical utility without validation.
+1. Compare claimed and recorded versions and inputs. Use the reference check for conflicting or missing metadata. Recompute checksums only when the authorized artifacts are available.
+2. Check that coordinate conventions and variant representation are documented. Review supplied positive and negative control evidence against the intended workflow.
+3. Prioritize the smallest reproducibility check that would change the interpretation and record the commands and evidence used.
+
+## Output and limitations
+
+Report verified artifacts, gaps and the scope of controls. Metadata matches alone do not verify coordinates, normalization or biological accuracy. Predicted sites require independent experimental evidence for editing claims.
 
 ## Example (synthetic)
 Reference genome version is missing.

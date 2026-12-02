@@ -17,3 +17,4 @@ jobs:
       - run: python -B -m scripts.evaluate validate
       - run: python -B -m scripts.evaluate demonstrate
       - run: python -B scripts/audit.py examples/synthetic.json
+      - run: python -B -m scripts.reliability examples/question-driven-synthetic.json

@@ -4,18 +4,23 @@ description: Audit the evidentiary basis of biomedical claims. Use when the expe
 ---
 # Audit research claims and experimental units
 
+## Purpose
+
+Does the evidence support the claim for the intended population and unit?
+
 ## Inputs
-Research question, data description, sample identifiers or design summary, methods and available results. Request missing essential information rather than inventing it.
+
+Claim, study design, evidence and provenance, and the intended unit of inference.
 
 ## Procedure
-1. State the question and target population or experimental unit.
-2. Identify the independent experimental units, distinguish observations from explanations, and choose a check that discriminates between plausible alternatives. For leave-one-donor-out sensitivity, establish adequate independent replication first and report folds where the contrast is unestimable.
-3. List plausible technical and biological explanations and evidence for each.
-4. Identify one minimum discriminating analysis. If authorized and tools are available, run it and record commands and outputs; otherwise label it proposed.
-5. Assess robustness, limitations and independent validation requirements.
 
-## Output
-Return question, evidence, potential failure modes, next analysis, validation status and a conservative conclusion. Distinguish executed checks from recommendations. Never invent data or infer clinical utility without validation.
+1. State the question and identify independent units, nested measurements, and the observed pattern.
+2. Compare plausible biological and technical explanations. Choose one check whose outcomes would distinguish them, such as reconciling a manifest or testing whether a contrast survives omission of a donor.
+3. Evaluate only relevant sensitivity analyses and report any unestimable contrasts. Label each proposed or executed check.
+
+## Output and limitations
+
+Report the observation, alternatives, minimum analysis, robustness and bounded conclusion. Independent replication and documented provenance limit the scope of inference.
 
 ## Example (synthetic)
 A cell-level association is driven by one donor.

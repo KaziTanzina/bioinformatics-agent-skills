@@ -4,18 +4,23 @@ description: Evaluate antibody lineage prediction studies. Use when reviewing ob
 ---
 # Audit antibody lineage prediction
 
+## Purpose
+
+Do pretrained representations add predictive value beyond biological features for observed later lineage detection?
+
 ## Inputs
-Research question, data description, sample identifiers or design summary, methods and available results. Request missing essential information rather than inventing it.
+
+Prediction time, participant IDs, endpoint and ascertainment, feature or checkpoint provenance, training split and held-out predictions.
 
 ## Procedure
-1. State the question and target population or experimental unit.
-2. Define later observed lineage detection as an endpoint influenced by sampling, distinct from persistence or function. For generalization to unseen participants, treat participant overlap as leakage, hold out entire participants, and fit preprocessing and tuning inside training folds. Compare a simple baseline with embeddings using average precision (AP). Report endpoint prevalence, how AP is aggregated or weighted across participants, and participant-level uncertainty.
-3. List plausible technical and biological explanations and evidence for each.
-4. Identify one minimum discriminating analysis. If authorized and tools are available, run it and record commands and outputs; otherwise label it proposed.
-5. Assess robustness, limitations and independent validation requirements.
 
-## Output
-Return question, evidence, potential failure modes, next analysis, validation status and a conservative conclusion. Distinguish executed checks from recommendations. Never invent data or infer clinical utility without validation.
+1. Check participant overlap, post-baseline leakage and whether downstream preprocessing was fit inside folds. Record frozen or tuned representations, downstream fitting and known or unknown pretraining overlap.
+2. Compare baseline and augmented predictions on identical held-out participants. Declare weighting, report prevalence and use a metric appropriate to the endpoint, such as average precision for rare events. Compare paired uncertainty and robustness to influential participants.
+3. Treat Bayesian sensitivity as conditional on assumptions and exploratory structural scores as a separate evidence stream.
+
+## Output and limitations
+
+Report incremental performance, uncertainty, ascertainment and validation status. Observed detection does not establish persistence, binding, neutralization or vaccine efficacy.
 
 ## Example (synthetic)
 A participant occurs in both training and test sets.

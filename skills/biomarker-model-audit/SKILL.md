@@ -4,18 +4,23 @@ description: Review mechanistic biomarker models. Use when interpreting biomarke
 ---
 # Review mechanistic biomarker models
 
+## Purpose
+
+Do additional biomarker measurements improve parameter identification or prediction?
+
 ## Inputs
-Research question, data description, sample identifiers or design summary, methods and available results. Request missing essential information rather than inventing it.
+
+Observation and treatment times, CA-125 and ctDNA measures, detection limits, ODE and observation models, priors and patient trajectories.
 
 ## Procedure
-1. State the question and target population or experimental unit.
-2. Specify units, ODE states, observation model, nondetect handling and prior sensitivity. Comparable fits can reflect practical identifiability problems, weak data or optimizer ambiguity. Check optimization and use an appropriate identifiability analysis before drawing structural conclusions. Report synthetic and clinical validation separately.
-3. List plausible technical and biological explanations and evidence for each.
-4. Identify one minimum discriminating analysis. If authorized and tools are available, run it and record commands and outputs; otherwise label it proposed.
-5. Assess robustness, limitations and independent validation requirements.
 
-## Output
-Return question, evidence, potential failure modes, next analysis, validation status and a conservative conclusion. Distinguish executed checks from recommendations. Never invent data or infer clinical utility without validation.
+1. Compare trajectory fit and parameter uncertainty with and without the additional measurement. Allow assay-specific noise and nondetect handling and distinguish a kinetic summary such as KELIM from a biological parameter.
+2. If alternatives fit similarly, check optimization and assess practical identifiability under the actual observation schedule before drawing structural conclusions.
+3. When prediction is the goal, compare held-out patient prediction error and interval coverage on the same schedule, with sensitivity to plausible priors and noise models.
+
+## Output and limitations
+
+Report changes in identifiability and predictive uncertainty separately. Synthetic recovery does not establish clinical validity.
 
 ## Example (synthetic)
 Two parameter sets fit synthetic trajectories equally well.

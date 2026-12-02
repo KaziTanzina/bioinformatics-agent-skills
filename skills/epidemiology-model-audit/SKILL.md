@@ -4,18 +4,23 @@ description: Review viral-load epidemiology simulations. Use when assessing mode
 ---
 # Review viral-load epidemiology simulations
 
+## Purpose
+
+Which simulation conclusions depend on calibration, model structure or uncertain inputs?
+
 ## Inputs
-Research question, data description, sample identifiers or design summary, methods and available results. Request missing essential information rather than inventing it.
+
+Model equations or transitions, parameter provenance, age structure, immune heterogeneity, calibration targets and independent observations if available.
 
 ## Procedure
-1. State the question and target population or experimental unit.
-2. Specify state transitions, units, stochastic assumptions and age structure. Identify calibration data and reserve independent or held-out observations for validation where available. Propagate parameter and stochastic uncertainty, and describe scenario results as conditional on model assumptions.
-3. List plausible technical and biological explanations and evidence for each.
-4. Identify one minimum discriminating analysis. If authorized and tools are available, run it and record commands and outputs; otherwise label it proposed.
-5. Assess robustness, limitations and independent validation requirements.
 
-## Output
-Return question, evidence, potential failure modes, next analysis, validation status and a conservative conclusion. Distinguish executed checks from recommendations. Never invent data or infer clinical utility without validation.
+1. Distinguish measured, fitted and assumed inputs. Reconcile observation units and timing with the outputs used for calibration.
+2. Check numerical or stochastic repeatability as appropriate, then vary the assumptions most relevant to the conclusion. Use independent or held-out observations where available.
+3. Describe which results are stable and which depend on the assumed dynamics or population structure.
+
+## Output and limitations
+
+Report conditional outputs, assumptions driving them, and whether validation used independent observations. Agent-based simulation describes modeled entities. It cannot establish observed intervention effects.
 
 ## Example (synthetic)
 A simulated intervention reduces infections.

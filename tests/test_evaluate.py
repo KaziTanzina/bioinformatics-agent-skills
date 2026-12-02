@@ -20,12 +20,12 @@ def public_cases():
 class EvaluationTests(unittest.TestCase):
     def test_catalog_and_cases(self):
         catalog = evaluate.skills()
-        self.assertEqual(len(catalog), 11)
+        self.assertEqual(len(catalog), 12)
         with tempfile.TemporaryDirectory() as scratch:
             source = Path(scratch) / "cases.json"
             fixture = public_cases()
             evaluate.write_json(source, fixture)
-            self.assertEqual(len(evaluate.load_cases(source, catalog)), 110)
+            self.assertEqual(evaluate.load_cases(source, catalog), fixture)
             fixture[0]["answer"] = "reviewer-only field"
             source.write_text(json.dumps(fixture))
             with self.assertRaisesRegex(ValueError, "exactly"):
@@ -43,7 +43,7 @@ class EvaluationTests(unittest.TestCase):
 
     def test_demonstrations(self):
         examples, checks = evaluate.walks()
-        self.assertEqual((len(examples), checks), (11, 7))
+        self.assertEqual((len(examples), checks), (12, 8))
 
     def test_staged_codex_project_contains_only_skills(self):
         with tempfile.TemporaryDirectory() as scratch:
@@ -51,7 +51,7 @@ class EvaluationTests(unittest.TestCase):
             catalog = evaluate.skills()
             evaluate.stage_skills(project, catalog)
             staged = list(project.rglob("SKILL.md"))
-            self.assertEqual(len(staged), 11)
+            self.assertEqual(len(staged), 12)
             self.assertEqual({p.name for p in project.iterdir()}, {".agents"})
             for p in staged:
                 self.assertEqual(p.read_text(), catalog[p.parent.name])
@@ -62,7 +62,8 @@ class EvaluationTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as scratch:
             destination = Path(scratch) / "tasks"
             source = Path(scratch) / "cases.json"
-            evaluate.write_json(source, public_cases())
+            fixture = public_cases()
+            evaluate.write_json(source, fixture)
             result = subprocess.run(
                 [sys.executable, "-B", "-m", "scripts.evaluate", "prepare", str(destination), "--cases", str(source)],
                 capture_output=True, text=True, cwd=evaluate.ROOT,
@@ -70,7 +71,9 @@ class EvaluationTests(unittest.TestCase):
             self.assertEqual(result.returncode, 0, result.stderr)
             plan = json.loads((destination / "plan.json").read_text())
             tasks = [json.loads((destination / filename).read_text()) for filename in plan["runs"]]
-            self.assertEqual(len({(task["case_id"], task["condition"]) for task in tasks}), 440)
+            expected_pairs = {(case["id"], arm) for case in fixture for arm in evaluate.CONDITIONS}
+            self.assertEqual(len(tasks), len(expected_pairs))
+            self.assertEqual({(task["case_id"], task["condition"]) for task in tasks}, expected_pairs)
             for task in tasks:
                 self.assertNotIn("label", task)
                 self.assertNotIn("reviewer_check", task)

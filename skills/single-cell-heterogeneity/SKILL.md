@@ -4,18 +4,23 @@ description: Assess patient-level evidence in single-cell studies. Use when a cl
 ---
 # Assess patient-level single-cell evidence
 
+## Purpose
+
+Is a malignant epithelial state or associated program supported across patients?
+
 ## Inputs
-Research question, data description, sample identifiers or design summary, methods and available results. Request missing essential information rather than inventing it.
+
+Patient, specimen, batch, QC and state labels, raw counts for pseudobulk, and linked patient outcomes for survival claims.
 
 ## Procedure
-1. State the question and target population or experimental unit.
-2. Review malignant-cell annotation, batch and donor composition. Report each donor's share of cluster cells and the cluster fraction among each donor's eligible cells, with denominators. For pseudobulk inference, verify independent donor replication and design estimability for the contrast. If replication is inadequate, limit conclusions to descriptive evidence.
-3. List plausible technical and biological explanations and evidence for each.
-4. Identify one minimum discriminating analysis. If authorized and tools are available, run it and record commands and outputs; otherwise label it proposed.
-5. Assess robustness, limitations and independent validation requirements.
 
-## Output
-Return question, evidence, potential failure modes, next analysis, validation status and a conservative conclusion. Distinguish executed checks from recommendations. Never invent data or infer clinical utility without validation.
+1. Report both each patient’s share of state cells and the fraction of their eligible cells in the state. Use the contributions check when counts are available. Consider unequal cell yield, recovery, annotation and genuine enrichment.
+2. Compare pre- and post-Harmony structure when integration could drive the observation. Review SingleR reference fit, marker agreement and RNA-inferred CNV separately.
+3. If claiming differential expression, aggregate raw counts by patient and eligible state and check independent replication. Refit the same estimable contrast leaving out each patient. Evaluate survival programs with patient-level outcomes and independent validation.
+
+## Output and limitations
+
+Report both denominators, patient-level effect and uncertainty, and unsupported or unestimable contrasts. Cell concentration alone cannot establish influence or population prevalence. RNA-inferred CNV is indirect.
 
 ## Example (synthetic)
 A cluster is dominated by two donors.

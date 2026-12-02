@@ -4,18 +4,23 @@ description: Plan replicate-aware multi-omics integration. Use when aligning ass
 ---
 # Plan replicate-aware multi-omics integration
 
+## Purpose
+
+Which diagnosis–relapse changes can be compared within patients and across assays?
+
 ## Inputs
-Research question, data description, sample identifiers or design summary, methods and available results. Request missing essential information rather than inventing it.
+
+Expected specimen–assay manifest, unique library IDs, replicate relationships, assay QC and reference and feature definitions.
 
 ## Procedure
-1. State the question and target population or experimental unit.
-2. Verify the mapping across patient, visit, specimen and assay. Check replication, paired contrasts, genomic build, feature definitions and missing assays. Reproduce published results when the necessary data and methods are available. Use independent data for independent validation.
-3. List plausible technical and biological explanations and evidence for each.
-4. Identify one minimum discriminating analysis. If authorized and tools are available, run it and record commands and outputs; otherwise label it proposed.
-5. Assess robustness, limitations and independent validation requirements.
 
-## Output
-Return question, evidence, potential failure modes, next analysis, validation status and a conservative conclusion. Distinguish executed checks from recommendations. Never invent data or infer clinical utility without validation.
+1. Reconcile patient, visit, specimen and assay using alignment. Separate missing visits, assays and library failures. Distinguish technical replication from biological sampling.
+2. Define whether each analysis requires the same specimen or the same visit. Check paired contrast estimability and describe how complete-case exclusions change the cohort.
+3. Compare assay-specific effects before attributing concordance or discordance to shared biology. Check timing, coverage and processing before proposing cross-cohort validation.
+
+## Output and limitations
+
+Report matched and unmatched units, replicate handling, and supported assay comparisons. Unverified mappings and selective missingness limit interpretation. External validation remains proposed until executed.
 
 ## Example (synthetic)
 RNA and ATAC sample identifiers differ.

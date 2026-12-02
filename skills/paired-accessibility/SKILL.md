@@ -4,18 +4,23 @@ description: Audit paired differential chromatin accessibility. Use when reviewi
 ---
 # Audit paired differential accessibility
 
+## Purpose
+
+Can a within-patient accessibility difference be separated from batch and other design effects?
+
 ## Inputs
-Research question, data description, sample identifiers or design summary, methods and available results. Request missing essential information rather than inventing it.
+
+Expected pairs, library and batch manifest, count matrix, peak universe and requested contrast.
 
 ## Procedure
-1. State the question and target population or experimental unit.
-2. Use the expected patient–visit roster to define complete pairs. Verify sample IDs and count matrices, establish how repeated samples are handled, and test design estimability and condition–batch confounding. Describe how excluding incomplete pairs changes the analyzed population and assess whether missingness may be selective.
-3. List plausible technical and biological explanations and evidence for each.
-4. Identify one minimum discriminating analysis. If authorized and tools are available, run it and record commands and outputs; otherwise label it proposed.
-5. Assess robustness, limitations and independent validation requirements.
 
-## Output
-Return question, evidence, potential failure modes, next analysis, validation status and a conservative conclusion. Distinguish executed checks from recommendations. Never invent data or infer clinical utility without validation.
+1. Reconcile expected and observed pairs and record exclusions and replicate handling. Examine condition-by-batch support and check the actual design matrix and contrast with the design check.
+2. When the contrast is estimable, compare prespecified defensible models and normalizations using a common eligible cohort and peak universe where possible. Report effects and uncertainty across specifications. If checking resampling stability, bootstrap patient pairs and report fit failures.
+3. If interpreting motif enrichment, use a defensible comparable background and report how region selection affects it.
+
+## Output and limitations
+
+Report analyzed pairs, confounding, estimability and region stability. Bootstrap cannot resolve complete confounding. Motif enrichment suggests regulatory hypotheses and requires independent evidence for binding or causality.
 
 ## Example (synthetic)
 One patient lacks a relapse sample.

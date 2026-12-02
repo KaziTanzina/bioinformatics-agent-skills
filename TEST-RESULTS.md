@@ -25,3 +25,11 @@ The author explicitly prompted an agent to load the research-reliability instruc
 ## Version 0.2.0 candidate rerun
 
 The self-contained public candidate passed all 22 software tests on Python 3.9.6 with `python3 -B -m unittest discover -s tests -v`. The candidate's planner and pilot tests use disposable synthetic software fixtures. The private draft cases are excluded. The candidate also verified seven computations across eleven scripted walkthroughs and reproduced the original synthetic audit output. The historical agent demonstration remains the only recorded agent execution.
+
+## Version 0.3.0 staged release
+
+All **33 tests passed** inside the release directory on both Python **3.9.6** and **3.13.9** using `python3 -B -m unittest discover -s tests -v` and `python3.13 -B -m unittest discover -s tests -v`. On both interpreters, the catalog check found 12 skill files, the walkthrough runner verified eight checks across twelve examples, and the historical synthetic audit reproduced its output. Both structured reliability fixtures ran successfully. The public evaluation tests use disposable synthetic inputs.
+
+The [question-driven fixture](examples/question-driven-synthetic.json) returned an 80% share of the state cells for P1 and a 40% within-patient fraction for each patient, an unestimable visit contrast with rank 3 of 4, and equal-participant Brier losses of 0.0625 for the baseline and 0.125 for the augmented predictor. [Interpretation](DEMONSTRATIONS.md)
+
+The GitHub Actions workflow retains Ubuntu 24.04. Hosted CI for the staged release, automatic agent discovery, comparative performance, independent benchmark review, and real-data validation remain unverified.

@@ -11,6 +11,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from scripts.audit import audit
+from scripts.taxonomy import taxonomy
 
 ROOT = Path(__file__).resolve().parents[1]
 GENERAL = (
@@ -38,8 +39,8 @@ def skills(root=ROOT):
         if not body.strip():
             raise ValueError(f"{path}: empty instructions")
         catalog[path.parent.name] = text
-    if len(catalog) != 11:
-        raise ValueError("expected eleven skill files")
+    if len(catalog) != 12:
+        raise ValueError("expected twelve skill files")
     return catalog
 
 
@@ -113,6 +114,18 @@ def walks(root=ROOT):
         if "audit" in example:
             observed = audit(example["audit"])
             expected = example["expected"]
+        elif "taxonomy" in example:
+            queries = example["taxonomy"]["queries"]
+            ranks = example["taxonomy"]["ranks"]
+            observed = {}
+            expected = {}
+            for rank in ranks:
+                left = dict(zip(queries, rank["left"]))
+                right = dict(zip(queries, rank["right"]))
+                if len(rank["left"]) != len(queries) or len(rank["right"]) != len(queries):
+                    raise ValueError("provide one explicit call per eligible feature in each walkthrough list")
+                observed[rank["rank"]] = taxonomy(queries, left, right)
+                expected[rank["rank"]] = rank["expected"]
         elif "calculation" in example:
             operation = example["calculation"]
             values = operation["values"]
@@ -200,8 +213,9 @@ def main(argv=None):
         elif args.command == "prepare":
             print(f"Prepared {prepare(args.destination, args.seed, args.cases)} draft run inputs")
         elif args.command == "stage-codex":
-            stage_skills(args.destination, skills())
-            print("Staged eleven skills; discovery and invocation require a runtime check")
+            catalog = skills()
+            stage_skills(args.destination, catalog)
+            print(f"Staged {len(catalog)} skills; discovery and invocation require a runtime check")
         else:
             record(args.destination, args.task, args.metadata, args.response, args.execution, args.scores)
     except (OSError, ValueError, KeyError, TypeError) as error:
