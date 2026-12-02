@@ -1,0 +1,63 @@
+{
+  "question": "Do the supplied multi-omics assay records align with the expected specimen manifest?",
+  "claim": {
+    "kind": "all_expected_assays_aligned",
+    "statement": "The observed assays match the manifest exactly."
+  },
+  "data": {
+    "expected": [
+      {
+        "patient": "P1",
+        "visit": "baseline",
+        "specimen": "S1",
+        "assay": "RNA"
+      },
+      {
+        "patient": "P1",
+        "visit": "baseline",
+        "specimen": "S1",
+        "assay": "ATAC"
+      },
+      {
+        "patient": "P1",
+        "visit": "follow-up",
+        "specimen": "S3",
+        "assay": "RNA"
+      }
+    ],
+    "observed": [
+      {
+        "patient": "P1",
+        "visit": "baseline",
+        "specimen": "S1",
+        "assay": "RNA",
+        "library": "L1"
+      },
+      {
+        "patient": "P1",
+        "visit": "baseline",
+        "specimen": "S1",
+        "assay": "RNA",
+        "library": "L2"
+      },
+      {
+        "patient": "P1",
+        "visit": "baseline",
+        "specimen": "S2",
+        "assay": "ATAC",
+        "library": "L3"
+      },
+      {
+        "patient": "P1",
+        "visit": "follow-up",
+        "specimen": "S3",
+        "assay": "RNA",
+        "library": "L4"
+      }
+    ],
+    "paired_visits": [
+      "baseline",
+      "follow-up"
+    ]
+  }
+}

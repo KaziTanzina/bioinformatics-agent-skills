@@ -31,3 +31,15 @@ The minimum check is to score both predictors on the same observations and aggre
 | Equal participant weight | 0.0625 | 0.125 |
 
 Lower loss is better. Pooling all observations instead would yield a tie at 0.0625 because P1 contributes more observations. The weighting choice changes the result, and two participants cannot establish generalization. The probabilities are fixture values. An independent, participant-held-out comparison with an endpoint-appropriate metric and uncertainty is a proposed next analysis. Brier loss here is for fully observed binary outcomes and does not address censoring.
+
+## Version 0.4 local assistant
+
+Launch from the repository root with `python3 -B -m scripts.research_assistant --port 8000` and open [the local assistant](http://127.0.0.1:8000). The selector includes a case that abstains on a population claim. JSON inputs for the seven workflows can also run directly:
+
+```sh
+for example in examples/v0.4/*.json; do
+  python3 -B -m scripts.assess "$example" || break
+done
+```
+
+The examples use synthetic data. The CLI flag `--reasoning-packet` includes material for a separate reasoning step. Neither entry point executes a model. Use the report's computed limitations to assess whether evidence is sufficient for a particular claim.

@@ -1,0 +1,41 @@
+{
+  "series": "GSE194122",
+  "source": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE194122",
+  "input": "geo-multiome-catalog.tsv",
+  "input_type": "transcribed_geo_series_catalogue",
+  "input_sha256": "f8c083a5e8f82000dabe311e662956194011dd37ee4b9be17c98beb2c0d97de9",
+  "counts": {
+    "catalogue_records": 26,
+    "donors": 10,
+    "sites": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "records_by_assay": {
+      "ATAC": 13,
+      "GEX": 13
+    },
+    "observed_donor_site_keys": 13,
+    "keys_with_both_assays": 13,
+    "donors_at_multiple_sites": {
+      "1": [
+        "1",
+        "2",
+        "4"
+      ],
+      "3": [
+        "1",
+        "3"
+      ]
+    },
+    "manifest_check": {
+      "missing": [],
+      "unexpected": [],
+      "multiple_libraries": []
+    },
+    "unit_note": "Donor is the biological unit. Donor-site is a catalogue key, not a verified specimen ID.",
+    "expectation_note": "Both assays are expected for each donor-site key appearing in either Multiome assay."
+  }
+}

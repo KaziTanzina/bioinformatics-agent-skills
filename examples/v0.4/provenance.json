@@ -1,0 +1,44 @@
+{
+  "question": "Do identical sequence records disagree in their provenance metadata?",
+  "claim": {
+    "kind": "no_metadata_disagreements",
+    "statement": "Identical sequence groups have no disagreements in the stored specimen field."
+  },
+  "data": {
+    "records": [
+      {
+        "id": "Toy1",
+        "sequence": "ACGT",
+        "metadata": {
+          "specimen": "Specimen-A"
+        }
+      },
+      {
+        "id": "Toy2",
+        "sequence": "ac gt",
+        "metadata": {
+          "specimen": "Specimen-B"
+        }
+      },
+      {
+        "id": "Toy3",
+        "sequence": "TGCA",
+        "metadata": {
+          "specimen": "Specimen-C"
+        }
+      }
+    ],
+    "compare_fields": [
+      "specimen"
+    ],
+    "exclusions": {
+      "One representative removed": [
+        "Toy2"
+      ],
+      "Entire identical group removed": [
+        "Toy1",
+        "Toy2"
+      ]
+    }
+  }
+}

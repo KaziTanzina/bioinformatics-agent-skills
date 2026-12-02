@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Scientific Research Assistant</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="shell">
+      <h1>Scientific Research Assistant</h1>
+      <p>Check a scientific claim against structured evidence.</p>
+    </div>
+  </header>
+  <main class="shell">
+    <nav aria-label="Synthetic examples">
+      <span>Synthetic examples</span>
+      $examples
+    </nav>
+    <div class="workspace">
+      <section class="panel" aria-labelledby="input-heading">
+        <h2 id="input-heading">Research inputs</h2>
+        $error
+        <form method="post" action="/assess" enctype="multipart/form-data">
+          <label for="question">Research question</label>
+          <textarea id="question" name="question" rows="2" required>$question</textarea>
+          <label for="statement">Scientific claim</label>
+          <textarea id="statement" name="statement" rows="2" required>$statement</textarea>
+          <label for="kind">Structured claim</label>
+          <select id="kind" name="kind" required>$claim_options</select>
+          <div id="patient-field">
+            <label for="patient">Patient ID for a named contributor</label>
+            <input id="patient" name="patient" value="$patient">
+          </div>
+          <label for="upload">Upload CSV or TSV</label>
+          <input id="upload" name="upload" type="file" accept=".csv,.tsv,text/csv,text/tab-separated-values">
+          <p class="hint">When selected, the uploaded table takes precedence over JSON.</p>
+          <details id="upload-format">
+            <summary>Required upload columns</summary>
+            <ul class="hint">
+              <li>Single-cell: <code>patient, eligible, selected</code></li>
+              <li>Baseline: <code>participant, observation, outcome, baseline, candidate</code></li>
+              <li>Paired design: one named column per coded predictor</li>
+            </ul>
+          </details>
+          <div id="contrast-field">
+            <label for="contrast">Contrast for paired-design uploads</label>
+            <input id="contrast" name="contrast" value="$contrast" placeholder="[0, 0, 1, 0]">
+            <p class="hint">Enter one coefficient per matrix column in header order.</p>
+          </div>
+          <label for="data">Structured data (JSON)</label>
+          <p class="hint" id="data-hint">Load an example for the schema. Multi-omics, sequence provenance, taxonomy, and survival use JSON. Use <code>null</code> when evidence is unavailable.</p>
+          <textarea id="data" name="data" rows="10" class="data" aria-describedby="data-hint" spellcheck="false">$data</textarea>
+          <button type="submit">Run assessment</button>
+        </form>
+      </section>
+      <section class="panel results" aria-label="Assessment" aria-live="polite">
+        $result
+      </section>
+    </div>
+  </main>
+</body>
+</html>

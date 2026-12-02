@@ -1,0 +1,26 @@
+{
+  "question": "Do patients have equal observed fractions for this single-cell state?",
+  "claim": {
+    "kind": "equal_observed_within_patient_fractions",
+    "statement": "All three patients have the same observed fraction of eligible cells in the state."
+  },
+  "data": {
+    "records": [
+      {
+        "patient": "P1",
+        "eligible": 200,
+        "selected": 80
+      },
+      {
+        "patient": "P2",
+        "eligible": 25,
+        "selected": 10
+      },
+      {
+        "patient": "P3",
+        "eligible": 25,
+        "selected": 10
+      }
+    ]
+  }
+}

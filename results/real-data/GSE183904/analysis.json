@@ -1,0 +1,52 @@
+{
+  "accession": "GSE183904",
+  "source": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE183904",
+  "metadata_sha256": "bffa1e92e2c02fc56eec504f47c39dbba835d4d0cdbb915bc530b6a9439b1067",
+  "metadata_audit": {
+    "catalogue_samples": 40,
+    "distinct_manuscript_patient_ids": 29,
+    "samples_by_tissue": {
+      "primary_tumor": 26,
+      "primary_normal": 10,
+      "peritoneal_tumor": 3,
+      "peritoneal_normal": 1
+    },
+    "patients_with_multiple_samples": 9,
+    "primary_tumor_patients": 26
+  },
+  "candidate_state": "EpiInt1",
+  "cell_analysis_status": "blocked: per-cell state annotations and barcode linkage unverified",
+  "assistant_assessment": {
+    "question": "Do primary-tumor patients have equal observed fractions for the EpiInt1 single-cell state?",
+    "claim": {
+      "kind": "equal_observed_within_patient_fractions",
+      "statement": "Observed EpiInt1 fractions among annotated epithelial cells are equal across patients."
+    },
+    "verdict_scope": "Structured claim kind and parameters only; free-text wording was not interpreted.",
+    "selection": {
+      "skill": "single-cell-heterogeneity",
+      "matching_rules": {
+        "single-cell-heterogeneity": [
+          "cell state",
+          "patient or donor unit"
+        ]
+      }
+    },
+    "execution": {
+      "status": "not_run"
+    },
+    "findings": [],
+    "limitations": [
+      "Counts are descriptive for the supplied patients.",
+      "Cell counts do not establish population prevalence or causality."
+    ],
+    "unsupported_claims": [
+      {
+        "kind": "equal_observed_within_patient_fractions",
+        "reason": "required structured evidence was not supplied"
+      }
+    ],
+    "verdict": "abstain",
+    "reason": "required structured evidence was not supplied"
+  }
+}

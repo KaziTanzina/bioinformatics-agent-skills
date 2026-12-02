@@ -1,0 +1,41 @@
+{
+  "question": "Is the visit contrast estimable in this paired design after adjusting for batch?",
+  "claim": {
+    "kind": "contrast_estimable",
+    "statement": "The visit contrast is estimable after adjusting for patient and batch."
+  },
+  "data": {
+    "matrix": [
+      [
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        1,
+        1
+      ]
+    ],
+    "contrast": [
+      0,
+      0,
+      1,
+      0
+    ]
+  }
+}

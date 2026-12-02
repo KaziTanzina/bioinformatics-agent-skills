@@ -1,0 +1,49 @@
+{
+  "question": "Do the synthetic microbiome classifiers agree at the declared taxonomic ranks?",
+  "claim": {
+    "kind": "all_taxonomy_calls_match",
+    "statement": "All eligible calls match at every supplied rank."
+  },
+  "data": {
+    "queries": [
+      "Q1",
+      "Q2",
+      "Q3",
+      "Q4",
+      "Q5"
+    ],
+    "taxonomy": "Synthetic taxonomy v1",
+    "ranks": {
+      "species": {
+        "left": {
+          "Q1": "Toy-A",
+          "Q2": "Toy-A",
+          "Q3": null,
+          "Q4": null,
+          "Q5": "Toy-B"
+        },
+        "right": {
+          "Q1": "Toy-A",
+          "Q2": "Toy-B",
+          "Q3": null,
+          "Q4": "Toy-A"
+        }
+      },
+      "genus": {
+        "left": {
+          "Q1": "Toy-G",
+          "Q2": "Toy-G",
+          "Q3": null,
+          "Q4": null,
+          "Q5": "Toy-G"
+        },
+        "right": {
+          "Q1": "Toy-G",
+          "Q2": "Toy-G",
+          "Q3": null,
+          "Q4": "Toy-G"
+        }
+      }
+    }
+  }
+}

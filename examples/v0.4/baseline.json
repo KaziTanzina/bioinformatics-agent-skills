@@ -1,0 +1,39 @@
+{
+  "question": "Does the augmented predictor improve Brier loss over the biological baseline?",
+  "claim": {
+    "kind": "candidate_lowers_brier",
+    "statement": "The augmented predictor has lower equal-participant Brier loss on the supplied records."
+  },
+  "data": {
+    "records": [
+      {
+        "participant": "P1",
+        "observation": "O1",
+        "outcome": 1,
+        "baseline": 0.75,
+        "candidate": 1
+      },
+      {
+        "participant": "P1",
+        "observation": "O2",
+        "outcome": 0,
+        "baseline": 0.25,
+        "candidate": 0
+      },
+      {
+        "participant": "P1",
+        "observation": "O3",
+        "outcome": 1,
+        "baseline": 0.75,
+        "candidate": 1
+      },
+      {
+        "participant": "P2",
+        "observation": "O1",
+        "outcome": 0,
+        "baseline": 0.25,
+        "candidate": 0.5
+      }
+    ]
+  }
+}

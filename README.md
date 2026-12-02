@@ -1,24 +1,48 @@
-# Agentic AI for scientific reliability in computational biology
+# Scientific reliability in computational biology
 
-**Kazi Tanzina Begum · Version 0.3.0 release candidate**
+**Kazi Tanzina Begum · Version 0.4.0**
 
-Can specialized scientific instructions help an AI agent spot a methodological error? This research prototype offers twelve skills and small Python checks for study design, data provenance, statistical evaluation, and interpretation.
+What can the available evidence actually support? This research prototype pairs twelve written scientific skills with seven implemented, deterministic workflows for evaluating structured data and claims.
 
-The [research portfolio](RESEARCH.md) documents the projects behind the skills, including work on microbiome classification, comparative genomics, cancer genomics, quantitative modeling, and a cross-sectional survey on generative AI use.
+## Start locally
 
-## Try the three demonstrations
+Use Python 3.9 or later. Clone the repository and launch the assistant from its root. The browser assistant and core checks use the Python standard library.
 
 ```sh
-python3 -B -m scripts.reliability examples/question-driven-synthetic.json
-python3 -B -m unittest discover -s tests -v
+git clone https://github.com/KaziTanzina/bioinformatics-agent-skills.git
+cd bioinformatics-agent-skills
+python3 -B -m scripts.research_assistant --port 8000
 ```
 
-The [demonstrations](DEMONSTRATIONS.md) compare patient-level cell denominators, check a visit contrast confounded by batch, and compare probabilities against a biological baseline. Python 3.9 or later is required. The software uses the Python standard library.
+Open [the local assistant](http://127.0.0.1:8000). Select a synthetic example or supply a research question, a supported structured claim type, and data. The assistant shows its rule-based workflow selection, computed findings, tables and charts where applicable, and scientific limitations. It exports text and JSON assessments. An optional reasoning packet can be copied manually into an external model interface. The assistant makes no model calls.
 
-For manual skill use, explicitly name the relevant `skills/<name>/SKILL.md` and provide the scientific question, study design, and available evidence. The [tool reference](RELIABILITY.md) describes inputs and limits.
+| Workflow | Browser data input |
+|---|---|
+| Single-cell patient-level heterogeneity | JSON, CSV or TSV |
+| Paired experimental design and confounding | JSON, CSV or TSV |
+| Biological baseline comparison | JSON, CSV or TSV |
+| Multi-omics specimen and assay alignment | JSON |
+| Sequence provenance | JSON |
+| Microbiome taxonomy validation | JSON |
+| Survival model validation | JSON |
 
-The software checks use synthetic data. One pre-revision, manually instructed agent run is [documented separately](results/research-reliability-demo-01.md). Automatic skill discovery, comparative agent performance, independent benchmark review, and real-data validation remain unverified. See the [evaluation plan](EVALUATION.md) and [test record](TEST-RESULTS.md).
+## Reproduce an example
 
-**AI assistance.** AI assisted with drafting and revising skills, software, documentation, and evaluation materials under the author's direction. Draft evaluation cases require independent scientific review.
+Run the included paired-design example to see why pairing alone cannot recover a visit contrast when visit and batch coincide.
 
-Original materials the author has the right to distribute are available under the [MIT license](LICENSE). The [file inventory](RELEASE-INVENTORY.txt) defines the release contents.
+```sh
+python3 -B -m scripts.assess examples/v0.4/paired.json
+python3 -B -m unittest discover -s tests -q
+```
+
+The [synthetic demonstrations](DEMONSTRATIONS.md) and [tool reference](RELIABILITY.md) cover the other examples and input requirements. Free-text claim wording is retained for context. Deterministic verdicts apply to the selected structured claim and supplied inputs.
+
+## Evidence and research
+
+The [public GEO metadata audits](PUBLIC-DATASET-PLAN.md) document a sample catalogue and linkage checks. They do not establish biological effects, annotation correctness or clinical performance. A separate [historical agent demonstration](results/research-reliability-demo-01.md) records a manually instructed synthetic run.
+
+The current research question is whether an evaluator interprets identical numerical results differently when experimental design evidence supports a contrast, shows that it is confounded, or leaves it unresolved. The planned study is a biological domain replication and extension, motivated by paired cancer genomics and participant-aware prediction. Independent review and model evaluation remain pending. Methodological novelty, improved LLM performance and automatic skill discovery have not been established. [Research portfolio](RESEARCH.md) · [Evaluation scope](EVALUATION.md) · [Test record](TEST-RESULTS.md)
+
+**AI assistance.** AI assisted with drafting and revising skills, software, documentation and evaluation materials under the author's direction. Draft cases require independent scientific review.
+
+Original materials the author has the right to distribute are available under the [MIT license](LICENSE). The [allowlist](RELEASE-INVENTORY.txt) defines the release contents. GEO records retain their source attribution.

@@ -1,0 +1,51 @@
+{
+  "question": "Do the survival predictions improve fixed-horizon error over the declared clinical baseline?",
+  "claim": {
+    "kind": "survival_candidate_lowers_brier",
+    "statement": "The candidate has lower Brier loss on the supplied test patients."
+  },
+  "data": {
+    "train": [
+      "Train1",
+      "Train2"
+    ],
+    "test": [
+      "Test1",
+      "Test2"
+    ],
+    "horizon": 12,
+    "time_unit": "months",
+    "time_origin": "toy enrollment",
+    "event_definition": "toy endpoint",
+    "clinical_baseline": "Toy clinical score",
+    "preprocessing_fit_ids": [
+      "Train1",
+      "Train2"
+    ],
+    "predictor_timing": "at_or_before_origin",
+    "outcomes": [
+      {
+        "patient": "Test1",
+        "time": 7,
+        "event": 1
+      },
+      {
+        "patient": "Test2",
+        "time": 15,
+        "event": 0
+      }
+    ],
+    "predictions": [
+      {
+        "patient": "Test1",
+        "baseline": 0.5,
+        "candidate": 0.75
+      },
+      {
+        "patient": "Test2",
+        "baseline": 0.5,
+        "candidate": 0.25
+      }
+    ]
+  }
+}

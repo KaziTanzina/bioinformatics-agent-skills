@@ -1,6 +1,15 @@
-# Proposed public biological dataset validation
+# Public metadata audits and proposed biological dataset validation
 
-**Status:** Candidate records and feasibility gates only. No dataset was downloaded or analyzed in this extension. Public catalog visibility does not by itself permit reuse of every file.
+## Executed metadata audits
+
+| Source | Computed result | Interpretation limit |
+|---|---|---|
+| [GSE194122](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE194122) | The transcribed [public catalogue](results/real-data/GSE194122/geo-multiome-catalog.tsv) contains 26 assay records, 10 donor labels, and 13 donor–site keys with both ATAC and GEX. [Saved result](results/real-data/GSE194122/analysis.json) | Donor–site is a catalogue key. Matching labels do not verify shared specimens or cell-level links. The saved run uses a pinned transcription. Official Family SOFT replay was blocked by DNS in that run. |
+| [GSE183904](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE183904) | The [aggregate output](results/real-data/GSE183904/analysis.json) records 40 sample entries linked to 29 manuscript patient codes, with 26 primary tumor records. | Public sample-level linkage was auditable. Original EpiInt1 cell labels and barcode linkage were unverified, so the assistant abstained from cell-level computation. Patient-level crosswalks and expression matrices are excluded. |
+
+Replay the included GSE194122 catalogue with `python3 -B -m scripts.audit_geo_multiome results/real-data/GSE194122/geo-multiome-catalog.tsv`. The source tables for the gastric audit are described in the [GEO record](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE183904) and [original study](https://pmc.ncbi.nlm.nih.gov/articles/PMC9394383/). Replay of the gastric aggregate requires rebuilding an authorized sample map with accession, sample_file, patient and tissue fields. The included gastric audit utility accepts that map as its positional argument. No expression analysis or model validation is reported. Public catalogue visibility does not establish permission to redistribute every file.
+
+## Candidate analyses
 
 | Candidate record | Proposed application and eligibility gate |
 |---|---|
