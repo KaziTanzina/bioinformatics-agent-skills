@@ -34,6 +34,7 @@ examples/v0.4/paired.json
 examples/v0.4/provenance.json
 examples/v0.4/single-cell.json
 examples/v0.4/survival.json
+results/native-codex-demonstration.md
 results/real-data/GSE183904/analysis.json
 results/real-data/GSE194122/analysis.json
 results/real-data/GSE194122/geo-multiome-catalog.tsv

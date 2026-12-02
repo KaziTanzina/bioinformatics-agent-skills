@@ -59,7 +59,7 @@ The [synthetic demonstrations](DEMONSTRATIONS.md) and [tool reference](RELIABILI
 
 ## Evidence and research
 
-The [public GEO metadata audits](PUBLIC-DATASET-PLAN.md) document a sample catalogue and linkage checks. They do not establish biological effects, annotation correctness or clinical performance. A separate [historical agent demonstration](results/research-reliability-demo-01.md) records a manually instructed synthetic run.
+The [public GEO metadata audits](PUBLIC-DATASET-PLAN.md) document a sample catalogue and linkage checks. They do not establish biological effects, annotation correctness or clinical performance. A separate [historical agent demonstration](results/research-reliability-demo-01.md) records a manually instructed synthetic run. See the [native Codex demonstration](results/native-codex-demonstration.md) for a separate synthetic run with recorded skill discovery and execution.
 
 The planned study is a biological domain replication and extension. Methodological novelty, improved LLM performance and automatic skill discovery have not been established. [Research portfolio](RESEARCH.md) · [Evaluation scope](EVALUATION.md) · [Test record](TEST-RESULTS.md)
 
