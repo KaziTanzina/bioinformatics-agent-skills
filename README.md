@@ -2,7 +2,7 @@
 
 Kazi Tanzina Begum | Independent Research | Version 0.4.0
 
-During my research in computational biology, I often found that obtaining a result was easier than determining what that result actually meant. In some projects, changing the statistical design substantially changed the findings. In others, more complex machine learning models did not perform better than simpler biological models. These experiences made me interested in how AI could help researchers evaluate their results more carefully.
+During my research in computational biology, I often found that obtaining a result was easier than determining what that result actually meant. That experience led me to ask how study design affects the conclusions researchers can draw and when a more complex model adds value beyond a simpler biological baseline.
 
 I started this project to explore how AI agents can be used in bioinformatics, not only to perform analyses but also to examine whether the available evidence supports a biological conclusion.
 
@@ -59,9 +59,9 @@ The [synthetic demonstrations](DEMONSTRATIONS.md) and [tool reference](RELIABILI
 
 ## Evidence and research
 
-The [public GEO metadata audits](PUBLIC-DATASET-PLAN.md) document a sample catalogue and linkage checks. They do not establish biological effects, annotation correctness or clinical performance. A separate [historical agent demonstration](results/research-reliability-demo-01.md) records a manually instructed synthetic run. See the [native Codex demonstration](results/native-codex-demonstration.md) for a separate synthetic run with recorded skill discovery and execution.
+The [public GEO metadata audits](PUBLIC-DATASET-PLAN.md) document a sample catalogue and linkage checks. They do not establish biological effects, annotation correctness or clinical performance. A separate [historical agent demonstration](results/research-reliability-demo-01.md) records a manually instructed synthetic run. See the [native Codex demonstration](results/native-codex-demonstration.md) for two synthetic sessions, one per prompting mode, that recorded repository skill discovery, skill-file reads, and successful utility execution.
 
-The planned study is a biological domain replication and extension. Methodological novelty, improved LLM performance and automatic skill discovery have not been established. [Research portfolio](RESEARCH.md) · [Evaluation scope](EVALUATION.md) · [Test record](TEST-RESULTS.md)
+The planned study is a biological domain replication and extension. Methodological novelty, improved LLM performance, and automatic runtime injection of the skill body remain unverified. [Research portfolio](RESEARCH.md) · [Evaluation scope](EVALUATION.md) · [Test record](TEST-RESULTS.md)
 
 **AI assistance.** AI assisted with drafting and revising skills, software, documentation and evaluation materials under the author's direction. Draft cases require independent scientific review.
 

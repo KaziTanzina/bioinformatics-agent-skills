@@ -18,13 +18,13 @@ On Python 3.9.6, `python3 -B -m unittest discover -s tests -v` passed all **14 t
 }
 ```
 
-## Agent demonstration
+## Historical agent demonstration
 
-The author explicitly prompted an agent to load the research-reliability instructions and execute the synthetic audit. That single manually instructed demonstration took place before the revisions and is documented separately from the Python tests. Ten other skills have no documented execution, and all eleven development cases remain unrun. No comparative performance improvement has been demonstrated. [Saved demonstration](results/research-reliability-demo-01.md) · [Evaluation plan](EVALUATION.md)
+The author explicitly prompted an agent to load the research-reliability instructions and execute the synthetic audit. That single manually instructed demonstration took place before the revisions and is documented separately from the Python tests. At that stage, ten other skills had no documented execution, and all eleven development cases remained unrun. No comparative performance improvement has been demonstrated. [Saved demonstration](results/research-reliability-demo-01.md) · [Evaluation plan](EVALUATION.md)
 
 ## Version 0.2.0 candidate rerun
 
-The self-contained public candidate passed all 22 software tests on Python 3.9.6 with `python3 -B -m unittest discover -s tests -v`. The candidate's planner and pilot tests use disposable synthetic software fixtures. The private draft cases are excluded. The candidate also verified seven computations across eleven scripted walkthroughs and reproduced the original synthetic audit output. The historical agent demonstration remains the only recorded agent execution.
+The self-contained public candidate passed all 22 software tests on Python 3.9.6 with `python3 -B -m unittest discover -s tests -v`. The candidate's planner and pilot tests use disposable synthetic software fixtures. The private draft cases are excluded. The candidate also verified seven computations across eleven scripted walkthroughs and reproduced the original synthetic audit output. The historical agent demonstration was the only recorded agent execution at that stage.
 
 ## Version 0.3.0 staged release
 
@@ -32,7 +32,7 @@ All **33 tests passed** inside the release directory on both Python **3.9.6** an
 
 The [question-driven fixture](examples/question-driven-synthetic.json) returned an 80% share of the state cells for P1 and a 40% within-patient fraction for each patient, an unestimable visit contrast with rank 3 of 4, and equal-participant Brier losses of 0.0625 for the baseline and 0.125 for the augmented predictor. [Interpretation](DEMONSTRATIONS.md)
 
-The GitHub Actions workflow retains Ubuntu 24.04. Hosted CI for the staged release, automatic agent discovery, comparative performance, independent benchmark review, and real-data validation remain unverified.
+The GitHub Actions workflow uses Ubuntu 24.04. [Hosted Software tests run #4](https://github.com/KaziTanzina/bioinformatics-agent-skills/actions?query=branch%3Amain) succeeded for the public v0.3.0 release commit `efafdf6`.
 
 ## Version 0.4.0 staged release
 
@@ -40,4 +40,6 @@ All **71 tests** passed in the staged release on Python **3.9.6** and **3.13.9**
 
 The validator checked **12 skill files**. The scripted walkthrough command ran **12 walkthroughs** and verified **eight computations**. The legacy audit and question-driven reliability script passed. All **seven v0.4 JSON examples** executed through the assessment CLI. The GSE194122 catalogue and GSE183904 aggregate outputs replayed byte for byte. The gastric replay used the existing local crosswalk, which is outside the public release.
 
-The Ubuntu 24.04 GitHub Actions workflow is unchanged from v0.3. The checks above ran locally on macOS. A hosted v0.4 CI job and comparative agent experiments have not run.
+The checks above ran locally on macOS. GitHub Actions uses Ubuntu 24.04 with Python 3.9 and 3.12. Software tests run #5 succeeded for the public v0.4.0 release commit `9c7500a`. [Run #7](https://github.com/KaziTanzina/bioinformatics-agent-skills/actions/runs/46962837753) succeeded for `5f73c9d` on `main`, with both Python jobs completing successfully.
+
+The [native Codex demonstration](results/native-codex-demonstration.md) documents two synthetic feasibility sessions. Comparative agent experiments remain pending.
