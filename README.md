@@ -1,68 +1,80 @@
-# Agentic AI for Scientific Reliability in Computational Biology
+# Academic Research Portfolio
 
-Kazi Tanzina Begum | Independent Research | Version 0.4.0
+Kazi Tanzina Begum · Computational biology and scientific reliability
 
-During my research in computational biology, I often found that obtaining a result was easier than determining what that result actually meant. That experience led me to ask how study design affects the conclusions researchers can draw and when a more complex model adds value beyond a simpler biological baseline.
+## Research Overview
 
-I started this project to explore how AI agents can be used in bioinformatics, not only to perform analyses but also to examine whether the available evidence supports a biological conclusion.
+In my computational biology work, I often found it easier to get a result than to decide what it meant. The same number can support different conclusions depending on how samples were collected, what counts as an independent observation, and which comparisons the design allows. I built this project to make those checks easier to run and explain.
 
-The project draws on my previous research in cancer genomics, antibody repertoire analysis, epigenomics, multi-omics integration and biological sequence analysis.
+[Research experience](RESEARCH.md) · [Publications](#publications) · [Try the assistant](#research-assistant) · [See the evidence](#validation-and-reproducibility)
 
-## What I am building
+## Research Questions
 
-I am developing a collection of reusable scientific skills and computational tools that can work alongside existing AI models. These skills guide the analysis, while the computational tools perform checks that can be independently reproduced.
+- Can biological context, statistical guidance, and reproducible computation help AI agents judge which conclusions the evidence supports?
+- Can an agent recognize when the same numerical result supports a different interpretation because the study design changed?
+- When does a more complex predictor add value beyond a simpler biological baseline?
 
-The current prototype includes twelve scientific skills, seven computational workflows and a browser-based research assistant. Researchers can supply data and a scientific claim, examine the calculated results and identify limitations in the available evidence.
+## Research Portfolio
 
-## What I want to investigate
+My work spans cancer genomics, epigenomics, multi-omics, immunology, viral genomics, mathematical modeling, microbiome analysis, and healthcare AI. These projects inform the portfolio's questions about experimental design, data provenance, and interpretation. [Research experience and sources](RESEARCH.md)
 
-My main research question is whether providing AI agents with biological context, statistical guidance and verified computational evidence can improve their interpretation of scientific results.
+## Computational Methods
 
-I am particularly interested in situations where the same numerical result can lead to different scientific conclusions depending on how the experiment was designed.
+The executable checks use supplied evidence to compute a result and report its scope. The workflow determines which structured claims the software can assess.
 
-This is an ongoing independent research project. The computational workflows are implemented, while comparative AI experiments and independent scientific evaluation are still in preparation.
+| Workflow | What it checks | Input |
+|---|---|---|
+| Single-cell heterogeneity | Each patient's share of state cells and fraction among eligible cells | JSON, CSV, TSV |
+| Paired design | Whether a specified contrast is estimable | JSON, CSV, TSV |
+| Biological baseline comparison | Participant-weighted Brier loss for paired predictions | JSON, CSV, TSV |
+| Multi-omics alignment | Expected and observed specimen and assay records | JSON |
+| Sequence provenance | Exact sequence groups and sensitivity to declared record exclusions | JSON |
+| Microbiome taxonomy | Agreement and unresolved calls at a supplied taxonomic rank | JSON |
+| Survival prediction | Fixed-horizon comparison eligibility and loss where supported | JSON |
 
-[![Software tests](https://github.com/KaziTanzina/bioinformatics-agent-skills/actions/workflows/software-tests.yml/badge.svg?branch=main)](https://github.com/KaziTanzina/bioinformatics-agent-skills/actions/workflows/software-tests.yml)
+See the [methods and input reference](RELIABILITY.md) for the data each check requires and its interpretation limits.
 
-## Start locally
+## Scientific Skills
 
-Use Python 3.9 or later. Clone the repository and launch the assistant from its root. The browser assistant and core checks use the Python standard library.
+The [twelve scientific skills](skills/) are reusable instructions for framing questions, assessing study design, selecting checks, and reporting limitations. They cover topics such as participant-held-out validation, paired contrasts, taxonomy agreement, and workflow provenance. The seven executable workflows implement specific checks alongside this broader guidance.
+
+## Research Assistant
+
+Use Python 3.9 or later. From the repository root, run:
 
 ```sh
-git clone https://github.com/KaziTanzina/bioinformatics-agent-skills.git
-cd bioinformatics-agent-skills
 python3 -B -m scripts.research_assistant --port 8000
 ```
 
-Open [the local assistant](http://127.0.0.1:8000). Select a synthetic example or supply a research question, a supported structured claim type, and data. The assistant shows its rule-based workflow selection, computed findings, tables and charts where applicable, and scientific limitations. It exports text and JSON assessments. An optional reasoning packet can be copied manually into an external model interface. The assistant makes no model calls.
+Open [the local assistant](http://127.0.0.1:8000) and choose a synthetic example, or supply a question, a supported structured claim, and data. The assistant selects a workflow by rules, shows results in tables or charts where applicable, and exports text and JSON reports. The verdict applies to the structured claim. Free-text wording provides context. An optional packet can be used in a separate reasoning step. The assistant makes no model calls.
 
-| Workflow | Browser data input |
-|---|---|
-| Single-cell patient-level heterogeneity | JSON, CSV or TSV |
-| Paired experimental design and confounding | JSON, CSV or TSV |
-| Biological baseline comparison | JSON, CSV or TSV |
-| Multi-omics specimen and assay alignment | JSON |
-| Sequence provenance | JSON |
-| Microbiome taxonomy validation | JSON |
-| Survival model validation | JSON |
+## Scientific Demonstrations
 
-## Reproduce an example
+The [synthetic demonstrations](DEMONSTRATIONS.md) show how to interpret patient-level cell counts, detect a visit effect confounded with processing batch, and compare predictions with equal participant weights. Each example states its scientific question, evidence, computation, interpretation, and limits.
 
-Run the included paired-design example to see why pairing alone cannot recover a visit contrast when visit and batch coincide.
+Try the paired-design example from the repository root:
 
 ```sh
 python3 -B -m scripts.assess examples/v0.4/paired.json
-python3 -B -m unittest discover -s tests -q
 ```
 
-The [synthetic demonstrations](DEMONSTRATIONS.md) and [tool reference](RELIABILITY.md) cover the other examples and input requirements. Free-text claim wording is retained for context. Deterministic verdicts apply to the selected structured claim and supplied inputs.
+## Validation and Reproducibility
 
-## Evidence and research
+- **Software.** The 71-test suite covers calculations, input handling, browser request handlers, and metadata parsers. [Test record](TEST-RESULTS.md) · [GitHub Actions](https://github.com/KaziTanzina/bioinformatics-agent-skills/actions/workflows/software-tests.yml)
+- **Public data.** Two GEO audits checked catalogue coverage and sample linkage. Biological effects, annotation accuracy, and clinical performance require separate evidence. [Public dataset audits](PUBLIC-DATASET-PLAN.md)
+- **Native agent integration.** Two synthetic Codex sessions recorded repository skill discovery, skill-file reads, and utility execution. These observations establish feasibility for the recorded sessions. Automatic injection of the skill body and comparative performance remain unverified. [Native Codex sessions](results/native-codex-demonstration.md)
 
-The [public GEO metadata audits](PUBLIC-DATASET-PLAN.md) document a sample catalogue and linkage checks. They do not establish biological effects, annotation correctness or clinical performance. A separate [historical agent demonstration](results/research-reliability-demo-01.md) records a manually instructed synthetic run. See the [native Codex demonstration](results/native-codex-demonstration.md) for two synthetic sessions, one per prompting mode, that recorded repository skill discovery, skill-file reads, and successful utility execution.
+**AI assistance.** AI assisted with drafting and revising skills, software, documentation, and evaluation materials under my direction. Draft cases require independent scientific review.
 
-The planned study is a biological domain replication and extension. Methodological novelty, improved LLM performance, and automatic runtime injection of the skill body remain unverified. [Research portfolio](RESEARCH.md) · [Evaluation scope](EVALUATION.md) · [Test record](TEST-RESULTS.md)
+The [MIT license](LICENSE) covers original materials I have the right to distribute. The [release inventory](RELEASE-INVENTORY.txt) lists the public files. GEO records retain their source attribution.
 
-**AI assistance.** AI assisted with drafting and revising skills, software, documentation and evaluation materials under the author's direction. Draft cases require independent scientific review.
+## Publications
 
-Original materials the author has the right to distribute are available under the [MIT license](LICENSE). The [allowlist](RELEASE-INVENTORY.txt) defines the release contents. GEO records retain their source attribution.
+- [BMC Medical Education article on generative AI in healthcare education](RESEARCH.md#healthcare-ai-and-medical-education)
+- [HIV-1 antibody lineage and dengue sequence provenance preprints](RESEARCH.md#immunology-and-viral-genomics)
+- [Rutgers–Camden MS thesis on healthcare and mathematical modeling](RESEARCH.md#mathematical-modeling-and-ms-thesis)
+- [Conference poster on white rhinoceros gut microbiome analysis](RESEARCH.md#undergraduate-white-rhinoceros-gut-microbiome-research)
+
+## Ongoing Research
+
+My next study asks whether specialized skills and executable checks improve an agent's interpretation of evidence. The planned comparison focuses on whether a paired contrast can be estimated from the design, with participant isolation as a secondary question. Independent scientific review, comparative agent performance, and generalization to biological analyses remain open. The study adapts existing evaluation methods to computational biology. Methodological novelty remains unestablished. [Evaluation scope](EVALUATION.md) · [Study design and scoring](evaluation/README.md)

@@ -1,4 +1,6 @@
-# Version 0.2 evaluation methodology
+# Evaluation methodology
+
+See the [evaluation scope](../EVALUATION.md) for the research question and evidence collected so far.
 
 ## Four-arm experiment
 
@@ -15,9 +17,7 @@ Keep reviewer keys, private files, other arm inputs, and scores out of the model
 
 ## Public examples and software
 
-This release contains twelve [synthetic walkthroughs](development/demonstrations.json) and the unrun development prompts in the repository-root `benchmarks/` directory. The separate 110-case draft pool and six pilot drafts require independent scientific review. Their companion answers and task bundles are outside this package. Replace exposed drafts with independently authored held-out cases before formal evaluation.
-
-The microbiome walkthrough checks species- and genus-level agreement counts from synthetic classifier outputs. The original 110-case pool covers eleven domains. The microbiome prototype has no draft case pairs or pilot task in those pools.
+The [synthetic walkthrough fixtures](development/demonstrations.json) support deterministic software verification. Public development prompts are unrun examples. Formal evaluation requires independently authored and reviewed held-out cases. Keep draft case pools, companion answers, and task bundles outside the public release.
 
 Run from the package root with Python 3.9 or later. No third-party Python modules or API credentials are required.
 
@@ -40,7 +40,7 @@ python3 -B -m scripts.pilot --cases your-pilot-inputs.json prepare pilot-plan --
 python3 -B -m scripts.pilot --cases your-pilot-inputs.json summarize CASE_ID
 ```
 
-The skill stager can copy all twelve definitions to a fresh project under `.agents/skills/`. Catalog discovery and invocation remain unverified on the tested runtime. The local catalog checker verifies the repository's minimal metadata convention.
+The skill stager can copy all twelve definitions to a fresh project under `.agents/skills/`. Two later [synthetic Codex sessions](../results/native-codex-demonstration.md) recorded repository skill discovery, skill-file reads, and utility execution. Automatic injection of the skill body remains unverified. The local catalog checker verifies the repository's minimal metadata convention.
 
 ```sh
 python3 -B -m scripts.evaluate stage-codex local-project

@@ -1,4 +1,14 @@
-# Executed checks
+# Test and reproducibility record
+
+## Software verification
+
+All **71 tests** passed in the staged release on Python **3.9.6** and **3.13.9** using `python3 -B -m unittest discover -s tests -q` with the corresponding interpreter. The suite includes synthetic calculation checks, local HTTP handler tests, table upload and export coverage, and public metadata parser tests. HTTP handler tests use in-memory connections.
+
+The validator checked **12 skill files**. The scripted walkthrough command ran **12 walkthroughs** and verified **eight computations**. The legacy audit and question-driven reliability script passed. All **seven v0.4 JSON examples** executed through the assessment CLI. The GSE194122 catalogue and GSE183904 aggregate outputs replayed byte for byte. The gastric replay used the existing local crosswalk, which is outside the public release.
+
+The checks above ran locally on macOS. GitHub Actions uses Ubuntu 24.04 with Python 3.9 and 3.12. Software tests run #5 succeeded for the public v0.4.0 release commit `9c7500a`. [Run #7](https://github.com/KaziTanzina/bioinformatics-agent-skills/actions/runs/46962837753) succeeded for `5f73c9d` on `main`, with both Python jobs completing successfully.
+
+The [native Codex demonstration](results/native-codex-demonstration.md) documents two synthetic feasibility sessions. Comparative agent experiments remain pending.
 
 ## Historical baseline
 
@@ -33,13 +43,3 @@ All **33 tests passed** inside the release directory on both Python **3.9.6** an
 The [question-driven fixture](examples/question-driven-synthetic.json) returned an 80% share of the state cells for P1 and a 40% within-patient fraction for each patient, an unestimable visit contrast with rank 3 of 4, and equal-participant Brier losses of 0.0625 for the baseline and 0.125 for the augmented predictor. [Interpretation](DEMONSTRATIONS.md)
 
 The GitHub Actions workflow uses Ubuntu 24.04. [Hosted Software tests run #4](https://github.com/KaziTanzina/bioinformatics-agent-skills/actions?query=branch%3Amain) succeeded for the public v0.3.0 release commit `efafdf6`.
-
-## Version 0.4.0 staged release
-
-All **71 tests** passed in the staged release on Python **3.9.6** and **3.13.9** using `python3 -B -m unittest discover -s tests -q` with the corresponding interpreter. The suite includes synthetic calculation checks, local HTTP handler tests, table upload and export coverage, and public metadata parser tests. HTTP handler tests use in-memory connections.
-
-The validator checked **12 skill files**. The scripted walkthrough command ran **12 walkthroughs** and verified **eight computations**. The legacy audit and question-driven reliability script passed. All **seven v0.4 JSON examples** executed through the assessment CLI. The GSE194122 catalogue and GSE183904 aggregate outputs replayed byte for byte. The gastric replay used the existing local crosswalk, which is outside the public release.
-
-The checks above ran locally on macOS. GitHub Actions uses Ubuntu 24.04 with Python 3.9 and 3.12. Software tests run #5 succeeded for the public v0.4.0 release commit `9c7500a`. [Run #7](https://github.com/KaziTanzina/bioinformatics-agent-skills/actions/runs/46962837753) succeeded for `5f73c9d` on `main`, with both Python jobs completing successfully.
-
-The [native Codex demonstration](results/native-codex-demonstration.md) documents two synthetic feasibility sessions. Comparative agent experiments remain pending.

@@ -1,28 +1,42 @@
-# Three question-driven demonstrations
+# Synthetic computational demonstrations
 
-Run from the repository root with Python 3.9 or later. All inputs are synthetic.
+These three examples use invented data. From the repository root, run them together with Python 3.9 or later:
 
 ```sh
 python3 -B -m scripts.reliability examples/question-driven-synthetic.json
 ```
 
-## 1. Does cell concentration imply higher within-patient frequency?
+## Single-cell heterogeneity
 
-P1 contributes 80 of the 100 state cells. All three patients have the same observed within-patient proportion of 40%. The apparent concentration reflects unequal numbers of eligible cells in this fixture. In other data, biological enrichment, differential recovery or QC, and annotation differences could also contribute.
+**Scientific question.** Does the patient contributing the most cells to an annotated state also have the highest fraction of eligible cells in that state?
 
-The minimum check is to compare both denominators. Excluding P1 would leave 20 state cells among 50 eligible cells, still 40% in this fixture. This is a descriptive result for three sampled patients. It cannot establish population prevalence, a survival association, or influence on a fitted contrast.
+**Available evidence.** Three patients have eligible and state-cell counts for the same annotation. P1 contributes 80 state cells out of 200 eligible cells.
 
-## 2. Can a matched accessibility contrast distinguish visit from batch?
+**Computational result.** P1 contributes 80 of the 100 state cells, but each patient has a within-patient fraction of 40%. Excluding P1 leaves 20 state cells among 50 eligible cells, still 40%.
 
-The design rows are P1 baseline, P1 follow-up, P2 baseline, P2 follow-up. The columns are intercept, P2 indicator, follow-up indicator, and batch B indicator. Both patients change batch at follow-up. A paired pattern could reflect biology, processing, or both.
+**Biological interpretation.** In this fixture, the concentration of state cells reflects unequal numbers of eligible cells. In observed data, biology, cell recovery, quality control, and annotation could all affect the counts.
 
-The minimum check is whether the visit contrast is estimable after including patient and batch. The supplied matrix has rank 3 of 4 and the visit contrast is unestimable because the follow-up and batch B columns are identical. Omitting batch would produce a visit coefficient that mixes the two effects. A separate crossed-batch toy design in the unit tests makes the contrast estimable but leaves zero residual degrees of freedom. An informative analysis needs batch overlap and independent replication. Resampling the confounded pairs cannot separate the effects.
+**Limitation.** Three descriptive patient summaries cannot establish population prevalence, survival associations, or influence on a fitted contrast.
 
-## 3. Do additional predictors improve on a biological baseline?
+## Paired accessibility
 
-Two synthetic participants have supplied binary outcomes and paired probabilities from a hypothetical biological-feature baseline and an augmented predictor. The augmented predictor helps P1, who contributes three observations, and hurts P2, who contributes one. Differences could reflect genuine signal, group heterogeneity, or chance. In real data, timing, leakage, and ascertainment can also explain differences.
+**Scientific question.** Can a matched design distinguish changes between visits from processing batch effects?
 
-The minimum check is to score both predictors on the same observations and aggregate at the target unit. The code averages squared probability errors within each participant, then gives each participant equal weight.
+**Available evidence.** Two patients each have baseline and follow-up records. The design includes an intercept, patient indicator, follow-up indicator, and batch B indicator. Both patients switch to batch B at follow-up.
+
+**Computational result.** The matrix has rank 3 of 4. Follow-up and batch B are identical columns, so the visit contrast is unestimable with both in the model.
+
+**Biological interpretation.** A paired pattern could reflect biology, processing, or both. A model that omits batch would mix those effects.
+
+**Limitation.** Resampling the confounded pairs cannot identify a visit effect. A crossed-batch toy design in the unit tests makes the contrast estimable but leaves zero residual degrees of freedom. An informative analysis needs batch overlap and independent replication.
+
+## Biological baseline comparison
+
+**Scientific question.** Do additional predictors improve on a biological-feature baseline when each participant receives equal weight?
+
+**Available evidence.** Two participants have supplied binary outcomes and paired probabilities from hypothetical baseline and augmented predictors. P1 contributes three observations and P2 contributes one.
+
+**Computational result.** The code averages squared probability errors within participants and then gives each participant equal weight. Lower Brier loss is better.
 
 | Scoring unit | Baseline Brier loss | Augmented Brier loss |
 |---|---:|---:|
@@ -30,11 +44,13 @@ The minimum check is to score both predictors on the same observations and aggre
 | P2 | 0.0625 | 0.25 |
 | Equal participant weight | 0.0625 | 0.125 |
 
-Lower loss is better. Pooling all observations instead would yield a tie at 0.0625 because P1 contributes more observations. The weighting choice changes the result, and two participants cannot establish generalization. The probabilities are fixture values. An independent, participant-held-out comparison with an endpoint-appropriate metric and uncertainty is a proposed next analysis. Brier loss here is for fully observed binary outcomes and does not address censoring.
+**Biological interpretation.** The augmented predictor improves the score for P1 and worsens it for P2. Pooling observations would give both predictors a loss of 0.0625 because P1 has more observations. The weighting choice changes the conclusion.
 
-## Version 0.4 local assistant
+**Limitation.** The fixture probabilities and two participants cannot establish generalization. A real comparison needs a participant-held-out design, an appropriate metric, and uncertainty estimates. This Brier comparison assumes fully observed binary outcomes. Censored outcomes require a separate approach.
 
-Launch from the repository root with `python3 -B -m scripts.research_assistant --port 8000` and open [the local assistant](http://127.0.0.1:8000). The selector includes a case that abstains on a population claim. JSON inputs for the seven workflows can also run directly:
+## Run the assistant examples
+
+The [browser assistant](README.md#research-assistant) includes synthetic examples for all seven workflows and a case that abstains on a population claim. Run the same seven workflow types on the [synthetic CLI fixtures](examples/v0.4/):
 
 ```sh
 for example in examples/v0.4/*.json; do
@@ -42,4 +58,6 @@ for example in examples/v0.4/*.json; do
 done
 ```
 
-The examples use synthetic data. The CLI flag `--reasoning-packet` includes material for a separate reasoning step. Neither entry point executes a model. Use the report's computed limitations to assess whether evidence is sufficient for a particular claim.
+The optional `--reasoning-packet` flag prepares material for a separate reasoning step. Both entry points run the deterministic checks locally without executing a model.
+
+For a separate example of skill discovery and tool execution on synthetic data, see the [native Codex demonstration](results/native-codex-demonstration.md).
