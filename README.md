@@ -64,7 +64,7 @@ python3 -B -m scripts.assess examples/v0.4/paired.json
 - **Public data.** Two GEO audits checked catalogue coverage and sample linkage. Biological effects, annotation accuracy, and clinical performance require separate evidence. [Public dataset audits](PUBLIC-DATASET-PLAN.md)
 - **Native agent integration.** Two synthetic Codex sessions recorded repository skill discovery, skill-file reads, and utility execution. These observations establish feasibility for the recorded sessions. Automatic injection of the skill body and comparative performance remain unverified. [Native Codex sessions](results/native-codex-demonstration.md)
 
-**AI assistance.** AI assisted with drafting and revising skills, software, documentation, and evaluation materials under my direction. Draft cases require independent scientific review.
+**AI assistance.** AI-assisted tools were used for software development and debugging.
 
 The [MIT license](LICENSE) covers original materials I have the right to distribute. The [release inventory](RELEASE-INVENTORY.txt) lists the public files. GEO records retain their source attribution.
 
