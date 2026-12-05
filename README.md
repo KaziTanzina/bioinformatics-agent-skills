@@ -48,6 +48,20 @@ python3 -B -m scripts.research_assistant --port 8000
 
 Open [the local assistant](http://127.0.0.1:8000) and choose a synthetic example, or supply a question, a supported structured claim, and data. The assistant selects a workflow by rules, shows results in tables or charts where applicable, and exports text and JSON reports. The verdict applies to the structured claim. Free-text wording provides context. An optional packet can be used in a separate reasoning step. The assistant makes no model calls.
 
+```mermaid
+flowchart TD
+    I["Research question, structured claim, and data"] --> E["Browser form or JSON CLI"]
+    E --> R["Match workflow rules to the question"]
+    R -->|"One match and data supplied"| C["Run the selected deterministic check"]
+    R -->|"No unique match or missing data"| A["Abstain with a reason"]
+    C --> V["Assess the structured claim and report limitations"]
+    C -->|"Evidence cannot assess this claim"| A
+    V --> O["Browser report or CLI JSON"]
+    A --> O
+```
+
+A check can also abstain after computation when the supplied evidence cannot assess the structured claim. The optional reasoning packet is prepared for manual use with an external model.
+
 ## Scientific Demonstrations
 
 The [synthetic demonstrations](DEMONSTRATIONS.md) show how to interpret patient-level cell counts, detect a visit effect confounded with processing batch, and compare predictions with equal participant weights. Each example states its scientific question, evidence, computation, interpretation, and limits.
@@ -57,6 +71,8 @@ Try the paired-design example from the repository root:
 ```sh
 python3 -B -m scripts.assess examples/v0.4/paired.json
 ```
+
+In this synthetic design, both patients change processing batch at follow-up. The visit and batch columns are identical. The computed matrix rank is **3 of 4**, and the visit contrast is **unestimable** after adjusting for patient and batch. Pairing alone cannot separate a visit effect from batch under these conditions. The check does not estimate a biological effect. See the [worked interpretation](DEMONSTRATIONS.md#paired-accessibility).
 
 ## Validation and Reproducibility
 
@@ -78,3 +94,5 @@ The [MIT license](LICENSE) covers original materials I have the right to distrib
 ## Ongoing Research
 
 My next study asks whether specialized skills and executable checks improve an agent's interpretation of evidence. The planned comparison focuses on whether a paired contrast can be estimated from the design, with participant isolation as a secondary question. Independent scientific review, comparative agent performance, and generalization to biological analyses remain open. The study adapts existing evaluation methods to computational biology. Methodological novelty remains unestablished. [Evaluation scope](EVALUATION.md) · [Study design and scoring](evaluation/README.md)
+
+More broadly, I am interested in when computational results provide enough evidence for a biological conclusion and when additional measurements are needed. This includes distinguishing evidence that corroborates an interpretation from evidence that identifies a molecular source, with the longer-term goal of more reliable multi-omics inference. Unpublished experimental findings are maintained separately from this public software release.
