@@ -34,6 +34,8 @@ This work motivates the [sequence provenance skill](skills/sequence-provenance/S
 
 I collected and curated genomic data and metadata, performed multiple sequence alignment, identified conserved regions, conducted comparative genomic and phylogenetic analyses, and analyzed mutations and lineages. I contributed to interpretation and manuscript writing. The computational work does not establish experimental diagnostic performance.
 
+### SARS-CoV-2 Emerging Variant Surveillance and Wastewater Modeling (Ongoing)
+
 ## Mathematical modeling and MS thesis
 
 *Data-Driven Modeling in Healthcare: From Generative AI in Healthcare Education to Epidemiological and Ovarian Cancer Biomarker Modeling*, MS thesis, Rutgers–Camden, May 2026, advised by Benedetto Piccoli.
