@@ -93,6 +93,33 @@ The [MIT license](LICENSE) covers original materials I have the right to distrib
 
 ## Ongoing Research
 
+### Statistical identifiability and scientific AI
+
+My current research examines whether AI agents can distinguish a correct computational result from a scientifically justified conclusion.
+
+Consider a simple measurement-error model:
+
+$$
+X = T + \epsilon_0, \qquad
+Y = \alpha + \beta T + \epsilon_1
+$$
+
+Here, $T$ represents an underlying biological quantity, while $X$ and $Y$ are observed measurements. Without sufficient information about measurement error, different values of the biological relationship parameter can be compatible with the same observed covariance structure.
+
+This motivates my investigation of AI-assisted scientific reasoning:
+
+- Identifying assumptions required for a biological interpretation.
+- Determining whether those assumptions can be assessed using available evidence.
+- Constructing mathematical counterexamples to unsupported conclusions.
+- Selecting and executing appropriate computational verification.
+- Comparing scientific reasoning across conventional and verification-assisted AI agents.
+
+My preliminary development experiments examine cases where numerical correctness and biological validity do not necessarily agree. I am evaluating these limitations through mathematical analysis, reproducible computation, and scientific review.
+
+This is ongoing research rather than an established new AI methodology. Comparative effectiveness and generalizability remain under investigation.
+
+### Repository-specific evaluation
+
 My next study asks whether specialized skills and executable checks improve an agent's interpretation of evidence. The planned comparison focuses on whether a paired contrast can be estimated from the design, with participant isolation as a secondary question. Independent scientific review, comparative agent performance, and generalization to biological analyses remain open. The study adapts existing evaluation methods to computational biology. Methodological novelty remains unestablished. [Evaluation scope](EVALUATION.md) · [Study design and scoring](evaluation/README.md)
 
 More broadly, I am interested in when computational results provide enough evidence for a biological conclusion and when additional measurements are needed. This includes distinguishing evidence that corroborates an interpretation from evidence that identifies a molecular source, with the longer-term goal of more reliable multi-omics inference. Unpublished experimental findings are maintained separately from this public software release.
